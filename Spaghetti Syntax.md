@@ -20,7 +20,7 @@ The `void` type is available to signal no return value in method definitions and
 
 #### Type Chains
 
-Callbacks can be defined similar to Haxe's notation for defining functions.
+Callbacks can be defined similar to Haxe's notation for declaring function types. The last element in the chain is the return type of the declared function, while the previous elements define the types of its parameters.
 
 **Syntax:**
 
