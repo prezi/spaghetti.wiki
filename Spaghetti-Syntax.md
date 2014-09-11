@@ -132,9 +132,9 @@ import org.spaghetti.Pesto
 import org.spaghetti.Anchovies as Fish
 ```
 
-### Extern Interfaces
+### External Interface
 
-Refers to an interface provided by the JavaScript runtime. In some cases extern interfaces can be generic, and thus can receive a comma-separated list of type parameters. Even though the names of the type parameters are never referred to, a name must be specified for them.
+Refers to an interface provided by the JavaScript runtime. External interfaces can be generic. Even though the names of the type parameters of a generic external interface are never referred to, a name must still be specified for them.
 
 **Syntax:**
 
