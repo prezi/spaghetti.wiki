@@ -69,7 +69,8 @@ Some language elements can be documented in a Javadoc-like syntax.
 
 ## Module Elements
 
-### Module <kbd>DOC</kbd> <kbd>ANN</kbd>
+### Module <kbd>DOC
+</kbd> <kbd>ANN</kbd>
 
 Module definitions start with declaring the module name and alias. The module name is a hierarchy of lowercase names separated by periods. The alias is a single title-cased name. If no alias is specified, the default value is calculated by taking the last part of the module name capitalized, and adding a `Module` suffix.
 
