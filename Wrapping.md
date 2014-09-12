@@ -17,10 +17,10 @@ The module bundle's purpose is to put everything required to use your module in 
 
 ```js
 module(function(Spaghetti) {
-	// lots of JavaScript stuff
-	var module = ...;
-	// lots more of JavaScript stuff
-	return module;
+    // lots of JavaScript stuff
+    var module = ...;
+    // lots more of JavaScript stuff
+    return module;
 })
 ```
 
@@ -34,24 +34,24 @@ The `Spaghetti` parameter of the anonymous function passed to the bundles JavaSc
 
 ```js
 {
-	getSpaghettiVersion: function() {
-		return "2.0";
-	},
-	getName: function(){
-		return "com.example.test";
-	},
-	getVersion: function() {
-		return "1.0";
-	},
-	getResourceUrl: function(resource) {
-		if (resource.substr(0, 1) != "/") {
-			resource = "/" + resource;
-		}
-		return baseUrl + resource;
-	},
-	"dependencies": {
-		// ...
-	}
+    getSpaghettiVersion: function() {
+        return "2.0";
+    },
+    getName: function(){
+        return "com.example.test";
+    },
+    getVersion: function() {
+        return "1.0";
+    },
+    getResourceUrl: function(resource) {
+        if (resource.substr(0, 1) != "/") {
+            resource = "/" + resource;
+        }
+        return baseUrl + resource;
+    },
+    "dependencies": {
+        // ...
+    }
 }
 ```
 
@@ -61,14 +61,14 @@ Spaghetti wraps your module's returned object into a module data object that als
 
 ```js
 {
-	"module": module(function (Spaghetti) {
-		// lots of JavaScript stuff
-		var module = ...;
-		// lots more of JavaScript stuff
-		return module;
-	}),
-	"version": "1.0",
-	"spaghettiVersion": "2.0"
+    "module": module(function (Spaghetti) {
+        // lots of JavaScript stuff
+        var module = ...;
+        // lots more of JavaScript stuff
+        return module;
+    }),
+    "version": "1.0",
+    "spaghettiVersion": "2.0"
 }
 ```
 
@@ -80,6 +80,25 @@ For AMD the module gets wrapped into something like this:
 
 ```js
 define(["require", "com.example.alma", "com.example.bela"], function() {
+    var dependencies = arguments;
+    var Spaghetti = {
+        "modules": {
+            "com.example.alma":dependencies[1],
+            "com.example.bela":dependencies[2]
+        },
+        // ...
+    };
+    // ...
+    return {
+        "module": module(function (Spaghetti) {
+            // lots of JavaScript stuff
+            var module = ...;
+            // lots more of JavaScript stuff
+            return module;
+        }),
+        "version": "1.0",
+        "spaghettiVersion": "2.0"
+    };
 });
 ```
 
@@ -87,18 +106,21 @@ For CommonJS it looks something similar to this:
 
 ```js
 var Spaghetti = {
-	"com.example.alma":require("com.example.alma"),
-	"com.example.bela":require("com.example.bela")
+    "modules": {
+        "com.example.alma":require("com.example.alma"),
+        "com.example.bela":require("com.example.bela")
+    },
+    // ...
 };
 // ...
 module.exports = {
-	"module": module(function (Spaghetti) {
-		// lots of JavaScript stuff
-		var module = ...;
-		// lots more of JavaScript stuff
-		return module;
-	}),
-	"version": "1.0",
-	"spaghettiVersion": "2.0"
+    "module": module(function (Spaghetti) {
+        // lots of JavaScript stuff
+        var module = ...;
+        // lots more of JavaScript stuff
+        return module;
+    }),
+    "version": "1.0",
+    "spaghettiVersion": "2.0"
 };
 ```
