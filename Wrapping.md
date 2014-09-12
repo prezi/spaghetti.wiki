@@ -1,4 +1,4 @@
-When you look at a Spaghetti module's JavaScript code, especially when it's already packaged into an application, it can look rather convoluted. This page explains the purpose of the multiple layers of wrapping around the compiled JavaScript code, and how they work. Check the [workflow](Workflow) page on how the steps follow each other.
+When you look at a Spaghetti module's JavaScript code, especially when it's already packaged into an application, it can look rather convoluted. This page explains the purpose of the multiple layers of wrapping around the compiled JavaScript code, and how they work. Check the [workflow page](Workflow) on how the steps follow each other.
 
 ## The "Raw" JavaScript
 
