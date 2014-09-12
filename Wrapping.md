@@ -1,0 +1,116 @@
+This page explains how the multiple layers of wrapping works around the compiled JavaScript code to make a Spaghetti module work in an AMD or CommonJS environment.
+
+Once your Haxe or TypeScript code gets compiled, the resulting JavaScript code will resemble a part of a function:
+
+```js
+// lots of JavaScript stuff
+var module = ...;
+// lots more of JavaScript stuff
+return module;
+```
+
+## Bundling
+
+The module bundle's purpose is to put everything required to use your module in a single ZIP file. The JavaScript code inside the bundle is wrapped in a function call that looks like this:
+
+```js
+module(function(Spaghetti) {
+	// lots of JavaScript stuff
+	var module = ...;
+	// lots more of JavaScript stuff
+	return module;
+})
+```
+
+## Packaging
+
+## The Spaghetti Object
+
+The `Spaghetti` parameter of the anonymous function passed to the bundles JavaScript is the way for the module code to interact with the outside world. It contains metadata about the module (name, version), the Spaghetti version used to build it, references to dependent modules, and some utility functions to access resources. You can access the metadata and the resource-handling functions via a `Spaghetti` class (in the root namespace) both in Haxe and TypeScript. You should not need to access dependent module information from this object, as Spaghetti will generate proxy classes in your chose language to access other modules.
+
+```js
+{
+	getSpaghettiVersion: function() {
+		return "2.0";
+	},
+	getName: function(){
+		return "com.example.test";
+	},
+	getVersion: function() {
+		return "1.0";
+	},
+	getResourceUrl: function(resource) {
+		if (resource.substr(0, 1) != "/") {
+			resource = "/" + resource;
+		}
+		return baseUrl + resource;
+	},
+	"dependencies": {
+		// ...
+	}
+}
+```
+
+## Module Object
+
+Spaghetti wraps your module's returned object into a module object, and adds some metadata to it: the module version, and the Spaghetti version used to generate it:
+
+```js
+{
+	"module": module(function (Spaghetti) {
+		// lots of JavaScript stuff
+		var module = ...;
+		// lots more of JavaScript stuff
+		return module;
+	}),
+	"version": "1.0",
+	"spaghettiVersion": "2.0"
+}
+```
+
+### Loader Wrapping and Dependencies
+
+In order to keep Spaghetti small, we rely on existing tools to load modules in an application. As there is no standard JavaScript module format yet, we have to support both AMD and CommonJS modules. Spaghetti modules need to be wrapped to be used by either of these systems.
+
+For AMD the module gets wrapped into something like this:
+
+```js
+define(["require", "com.example.alma", "com.example.bela"], function() {
+	var dependencies = arguments;
+	var Spaghetti = {
+		"com.example.alma":dependencies[1],
+		"com.example.bela":dependencies[2]
+	};
+	// ...
+	return {
+		"module": module(function (Spaghetti) {
+			// lots of JavaScript stuff
+			var module = ...;
+			// lots more of JavaScript stuff
+			return module;
+		}),
+		"version": "1.0",
+		"spaghettiVersion": "2.0"
+	};
+});
+```
+
+For CommonJS it looks something similar to this:
+
+```js
+var Spaghetti = {
+	"com.example.alma":require("com.example.alma"),
+	"com.example.bela":require("com.example.bela")
+};
+// ...
+module.exports = {
+	"module": module(function (Spaghetti) {
+		// lots of JavaScript stuff
+		var module = ...;
+		// lots more of JavaScript stuff
+		return module;
+	}),
+	"version": "1.0",
+	"spaghettiVersion": "2.0"
+};
+```
