@@ -14,13 +14,7 @@ Once you have the language-specific headers generated, you can write the actual 
 
 ![Bundling](http://prezi.github.io/spaghetti/images/Workflow-Bundling.png)
 
-The bundle is a ZIP file that contains the compiled JavaScript code, the module's Spaghetti definition, some metadata, and optionally some resources like images or CSS files. The JavaScript code inside the bundle is embedded in a function call that looks like this:
-
-```js
-module(function(Spaghetti) {
-    // Here comes your module's compiled code
-})
-```
+The bundle is a ZIP file that contains the compiled JavaScript code, the module's Spaghetti definition, some metadata, and optionally some resources like images or CSS files.
 
 ### Dependencies
 
