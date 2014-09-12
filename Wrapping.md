@@ -11,6 +11,8 @@ var module = ...;
 return module;
 ```
 
+When you are writing code in Haxe or TypeScript, this is already taken care of by the generated classes. But when you are writing a vanilla JS module, your final code should look like this, i.e. it must have a `return` statement at the end.
+
 ## Bundling
 
 The module bundle's purpose is to put everything required to use your module in a single ZIP file. The JavaScript code inside the bundle is wrapped in a function call that looks like this:
