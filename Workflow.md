@@ -24,6 +24,8 @@ A module by itself is no true module at all: it needs to access other modules to
 
 ![Dependencies](http://prezi.github.io/spaghetti/images/Workflow-Dependencies.png)
 
+It doesn't matter what language the dependent modules were written in: by using their definition, Spaghetti can generate headers (e.g. proxy classes) in the implementation language of your module. This way your Haxe module can happily talk to another module written in TypeScript. The calls between them will be type-checked by the compiler.
+
 ## Packaging Applications
 
 Spaghetti modules are like libraries: they are not very useful without an executable application to use them. Spaghetti can generate AMD (RequireJS) and CommonJS (NodeJS) applications using your modules. Each module is first wrapped in a packaging-specific wrapper, copied to a shared directory, and then a separate executable JavaScript file (the application) is generated.
