@@ -16,7 +16,7 @@ Once you have the language-specific headers generated, you can write the actual 
 
 The bundle is a ZIP file that contains the compiled JavaScript code, the module's Spaghetti definition, some metadata, and optionally some resources like images or CSS files.
 
-### Dependencies
+## Handling Dependencies
 
 A module by itself is no true module at all: it needs to access other modules to get its job done. When generating headers, you can supply additional module bundles to Spaghetti. Additional source files will be generated for these dependent modules in your module's implementation language, so your module's code can access them in a type-safe way.
 
