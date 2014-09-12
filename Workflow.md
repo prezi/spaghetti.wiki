@@ -35,3 +35,5 @@ It doesn't matter what language the dependent modules were written in: by using 
 Spaghetti modules are like libraries: they are not very useful without an executable application to use them. Spaghetti can generate AMD (RequireJS) and CommonJS (NodeJS) applications using your modules. Each module is first wrapped in a packaging-specific wrapper, copied to a shared directory, and then a separate executable JavaScript file (the application) is generated.
 
 ![Packaging](http://prezi.github.io/spaghetti/images/Workflow-Packaging.png)
+
+For more info about how the module's JavaScript gets wrapped into multiple layers of functions to become an AMD or CommonJS module, see the [wrapping page](Wrapping).
