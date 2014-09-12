@@ -44,9 +44,6 @@ The `Spaghetti` parameter of the anonymous function passed to the bundled JavaSc
         return "1.0";
     },
     getResourceUrl: function(resource) {
-        if (resource.substr(0, 1) != "/") {
-            resource = "/" + resource;
-        }
         return baseUrl + resource;
     },
     "dependencies": {
