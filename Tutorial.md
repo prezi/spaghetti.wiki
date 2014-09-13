@@ -50,9 +50,12 @@ $ spaghetti generate headers --definition Greeter.module \
 You should see the following files in the `headers` directory created:
 
 ```bash
-$ ls -l headers
--rw-r--r--  1 lptr  staff  446 Sep 13 01:54 GreeterModule.ts
--rw-r--r--  1 lptr  staff  476 Sep 13 01:54 Spaghetti.ts
+$ tree headers
+headers
+|-- GreeterModule.ts
+`-- Spaghetti.ts
+
+0 directories, 2 files
 ```
 
 `GreeterModule.ts` is the TypeScript manifestation of the Spaghetti API we just defined:
@@ -91,7 +94,7 @@ Add a `GreeterModuleImpl.ts`:
 module com.example.greeter {
     export class GreeterImpl {
         sayHello(user:string):string {
-            return "Hello " + user;
+            return "Hello " + user + "!";
         }
     }
 
@@ -182,6 +185,161 @@ $ spaghetti bundle --module Greeter.module --language typescript \
 This will create a directory called `bundle`:
 
 ```bash
-$ ls -l bundle
+$ tree bundle
+bundle
+|-- META-INF
+|   `-- MANIFEST.MF
+|-- module.def
+`-- module.js
 
+1 directory, 3 files
+```
+
+The `module.def` file contains the module's definition. The `module.js` file is almost exactly the same as `Greeter.js`, except for the bundle's [wrapping](Wrapping) function:
+
+```js
+module(function(Spaghetti) {
+    // ...
+})
+```
+
+## Your Second Module
+
+Now we have bundled our module, so we can create another one:
+
+```bash
+$ cd ..
+$ mkdir module-b
+$ cd module-b
+```
+
+Let's create an executable module in `Runner.module`. It's as simple as:
+
+```text
+module com.example.runner
+
+void main()
+```
+
+From this module we want to use `module-a`, so we need to supply its bundle on the command-line:
+
+```bash
+spaghetti generate headers --definition Runner.module \
+  --language haxe --dependency-path ../module-a/bundle --output headers
+```
+
+Again, we get some sources in the `headers` directory:
+
+```bash
+$ tree headers
+headers
+|-- Spaghetti.hx
+`-- com
+    `-- example
+        |-- greeter
+        |   |-- Greeter.hx
+        |   `-- GreeterModule.hx
+        `-- runner
+            |-- __RunnerModuleInit.hx
+            `-- __RunnerModuleProxy.hx
+
+4 directories, 5 files
+```
+
+This looks a little more complicated, because the Haxe generator uses a directory structure that matches the package structure of the source files. Haxe itself also needs a little bit more convincing to compile into Spaghetti-compatible JavaScript code, hence the `__RunnerModuleInit.hx`. But as you will see, this will compile to small enough JavaScript in the end.
+
+But first, we need to write our second module! You need to create a file in the `src/com/example/runner` directory called `RunnerModule.hx`:
+
+```haxe
+package com.example.runner;
+
+import com.example.greeter.GreeterModule;
+
+class RunnerModule {
+	public static function main():Void {
+		var greeter = GreeterModule.createGreeter();
+		greeter.sayHello("Spaghetti");
+	}
+}
+```
+
+Compile it via:
+
+```bash
+$ haxe -cp headers -cp src -js Runner.js \
+  --macro "include('com.example.runner')"
+```
+
+**Pro tip:** You can install Haxe via `brew install haxe`.
+
+Here's how the resulting JavaScript in `Runner.js` should look like:
+
+```js
+(function () { "use strict";
+var com = {};
+com.example = {};
+com.example.greeter = {};
+com.example.greeter.Greeter = function() { };
+com.example.greeter.GreeterModule = function() { };
+com.example.runner = {};
+com.example.runner.RunnerModule = function() { };
+com.example.runner.RunnerModule.main = function() {
+	var greeter = com.example.greeter.GreeterModule.module.createGreeter();
+	greeter.sayHello("Spaghetti");
+};
+com.example.runner.__RunnerModuleProxy = function() {
+};
+com.example.runner.__RunnerModuleProxy.prototype = {
+	main: function() {
+		com.example.runner.RunnerModule.main();
+	}
+};
+com.example.runner.__RunnerModuleInit = function() { };
+com.example.runner.__RunnerModuleInit.delayedInit = function() {
+	__haxeModule = new com.example.runner.__RunnerModuleProxy();
+	return true;
+};
+com.example.greeter.GreeterModule.module = Spaghetti["dependencies"]["com.example.greeter"]["module"];
+com.example.runner.__RunnerModuleInit.delayedInitFinished = com.example.runner.__RunnerModuleInit.delayedInit();
+})();
+```
+
+As usual, we bundle this module, too:
+
+```bash
+$ spaghetti bundle --definition Runner.module --language haxe \      
+  --source Runner.js --output bundle
+```
+
+### Packaging the Application
+
+Now let's create a runnable application:
+
+```bash
+$ cd ..
+$ spaghetti package --wrapper node \
+  --dependency-path module-a/bundle:module-b/bundle \
+  --execute --main com.example.runner --output app
+```
+
+This will create an application in `app`:
+
+```text
+tree app
+app
+|-- application.js
+`-- node_modules
+    |-- com.example.greeter
+    |   `-- index.js
+    `-- com.example.runner
+        `-- index.js
+
+3 directories, 3 files
+```
+
+To run the application, simply execute:
+
+```bash
+$ node app/application.js
+Hello Spaghetti!
 ```
