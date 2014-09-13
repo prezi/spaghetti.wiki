@@ -334,3 +334,7 @@ To run the application, simply execute:
 $ node app/application.js
 Hello Spaghetti!
 ```
+
+## Further reading
+
+Read the [[Spaghetti language reference|Spaghetti-Syntax]] to add further features to your application. Or head over to the [Spaghetti Gradle example](/spaghetti-gradle-example) containing examples for many features.
