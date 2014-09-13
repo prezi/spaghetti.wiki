@@ -1,6 +1,6 @@
 ## Preparations
 
-First, build the command-line tool:
+First, build the command-line tool from the root of the Spaghetti repo:
 
 ```bash
 $ ./gradlew installApp
@@ -9,21 +9,18 @@ $ spaghetti version
 Spaghetti version 2.0
 ```
 
-Then create a new directory, and start cracking:
-
-```bash
-$ mdkir spaghetti-tutorial
-$ cd spaghetti-tutrial
-```
+Then create a new directory somewhere, and start cracking.
 
 ## Your first module
 
+We'll need a directory for each module, so let's create one for the first one:
+
 ```bash
-$ mkdir module-a
-$ cd module-a
+$ mkdir greeter-module
+$ cd greeter-module
 ```
 
-Let's create a simple greeter application. Create a `Greeter.module` file in `module-a`:
+Let's create a simple greeter application. Create a `Greeter.module` file in `greeter-module`:
 
 ```text
 module com.example.greeter
@@ -209,8 +206,8 @@ Now we have bundled our module, so we can create another one:
 
 ```bash
 $ cd ..
-$ mkdir module-b
-$ cd module-b
+$ mkdir runner-module
+$ cd runner-module
 ```
 
 Let's create an executable module in `Runner.module`. It's as simple as:
@@ -221,11 +218,11 @@ module com.example.runner
 void main()
 ```
 
-From this module we want to use `module-a`, so we need to supply its bundle on the command-line:
+From this module we want to use `greeter-module`, so we need to supply its bundle on the command-line:
 
 ```bash
 spaghetti generate headers --definition Runner.module \
-  --language haxe --dependency-path ../module-a/bundle --output headers
+  --language haxe --dependency-path ../greeter-module/bundle --output headers
 ```
 
 Again, we get some sources in the `headers` directory:
@@ -318,7 +315,7 @@ Now let's create a runnable application:
 ```bash
 $ cd ..
 $ spaghetti package --wrapper node \
-  --dependency-path module-a/bundle:module-b/bundle \
+  --dependency-path greeter-module/bundle:runner-module/bundle \
   --execute --main com.example.runner --output app
 ```
 
