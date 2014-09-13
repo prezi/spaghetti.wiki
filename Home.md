@@ -6,5 +6,6 @@ This is the hub for Spaghetti documentation.
 
 Advanced topics
 
+* [[FAQ]]
 * [[Wrapping]]
 * [Javadoc](http://prezi.github.io/spaghetti/javadoc/)
