@@ -324,8 +324,8 @@ $ spaghetti package --wrapper node \
 
 This will create an application in `app`:
 
-```text
-tree app
+```bash
+$ tree app
 app
 |-- application.js
 `-- node_modules
