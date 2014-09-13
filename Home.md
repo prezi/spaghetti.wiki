@@ -1,11 +1,11 @@
 This is the hub for Spaghetti documentation.
 
-* [[Tutorial]]
-* [[Workflow]]
-* [[Spaghetti Syntax]]
+* [[Tutorial]] -- build a simple application using the Spaghetti command-line tool.
+* [[Workflow]] -- explains the steps in the process of building Spaghetti applications.
+* [[Spaghetti Syntax]] -- detailed reference of the Spaghetti Interface Definition Language.
 
 Advanced topics
 
 * [[FAQ]]
-* [[Wrapping]]
-* [Javadoc](http://prezi.github.io/spaghetti/javadoc/)
+* [[Wrapping]] -- detailed explanation of the multiple layers of wrapping a Spaghetti module receives at the JavaScript level.
+* [Javadoc](http://prezi.github.io/spaghetti/javadoc/) -- Java API reference.
