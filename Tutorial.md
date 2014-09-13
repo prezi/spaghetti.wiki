@@ -110,7 +110,7 @@ $ tsc GreeterModuleImpl.ts headers/GreeterModule.ts \
   headers/Spaghetti.ts --out Greeter.js
 ```
 
-**Pro tip:** You can install the TypeScript compiler via `node install -g typescript`.
+**Pro tip:** You can install the TypeScript compiler via `npm install -g typescript`.
 
 This creates a `Greeter.js` file that should look something like this:
 
