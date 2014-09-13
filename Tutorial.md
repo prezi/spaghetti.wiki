@@ -99,7 +99,8 @@ module com.example.greeter {
 And compile it:
 
 ```bash
-$ tsc GreeterModuleImpl.ts headers/GreeterModule.ts headers/Spaghetti.ts --out greeter.js
+$ tsc GreeterModuleImpl.ts headers/GreeterModule.ts \
+  headers/Spaghetti.ts --out greeter.js
 ```
 
 **Pro tip:** You can install the TypeScript compiler via `node install -g typescript`.
