@@ -51,8 +51,6 @@ $ tree headers
 headers
 |-- GreeterModule.ts
 `-- Spaghetti.ts
-
-0 directories, 2 files
 ```
 
 `GreeterModule.ts` is the TypeScript manifestation of the Spaghetti API we just defined:
@@ -239,8 +237,6 @@ headers
         `-- runner
             |-- __RunnerModuleInit.hx
             `-- __RunnerModuleProxy.hx
-
-4 directories, 5 files
 ```
 
 This looks a little more complicated, because the Haxe generator uses a directory structure that matches the package structure of the source files. Haxe itself also needs a little bit more convincing to compile into Spaghetti-compatible JavaScript code, hence the `__RunnerModuleInit.hx`. But as you will see, this will compile to small enough JavaScript in the end.
@@ -330,8 +326,6 @@ app
     |   `-- index.js
     `-- com.example.runner
         `-- index.js
-
-3 directories, 3 files
 ```
 
 To run the application, simply execute:
