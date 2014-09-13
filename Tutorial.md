@@ -337,4 +337,4 @@ Hello Spaghetti!
 
 ## Further reading
 
-Read the [[Spaghetti language reference|Spaghetti-Syntax]] to add further features to your application. Or head over to the [Spaghetti Gradle example](/spaghetti-gradle-example) containing examples for many features.
+Read the [[Spaghetti language reference|Spaghetti-Syntax]] to add further features to your application. Or head over to the [Spaghetti Gradle example](spaghetti-gradle-example) containing examples for many features.
