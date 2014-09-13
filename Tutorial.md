@@ -123,7 +123,7 @@ var com;
         function GreeterImpl() {
         }
         GreeterImpl.prototype.sayHello = function (user) {
-          return "Hello " + user;
+          return "Hello " + user + "!";
         };
         return GreeterImpl;
       })();
