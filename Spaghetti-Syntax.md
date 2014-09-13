@@ -219,6 +219,8 @@ const {name} {
 }
 ```
 
+**Example:**
+
 ```text
 const ExampleConstants {
     int id = 1
