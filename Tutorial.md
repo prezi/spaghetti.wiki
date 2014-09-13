@@ -219,7 +219,7 @@ void main()
 From this module we want to use `greeter-module`, so we need to supply its bundle on the command-line:
 
 ```bash
-spaghetti generate headers --definition Runner.module \
+$ spaghetti generate headers --definition Runner.module \
   --language haxe --dependency-path ../greeter-module/bundle --output headers
 ```
 
