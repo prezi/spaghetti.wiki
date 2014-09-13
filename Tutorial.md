@@ -38,10 +38,13 @@ interface Greeter {
 Greeter createGreeter()
 ```
 
+### Generating Headers
+
 Now let's generate some TypeScript headers:
 
 ```bash
-$ spaghetti generate headers --module Greeter.module --language typescript --output headers
+$ spaghetti generate headers --definition Greeter.module \
+  --language typescript --output headers
 ```
 
 You should see the following files in the `headers` directory created:
@@ -78,7 +81,11 @@ module com.example.greeter {
 }
 ```
 
-We'll talk about `Spaghetti.ts` later on. Now we need to write some code, so add a `GreeterModuleImpl.ts`:
+We'll talk about `Spaghetti.ts` later on, as now we need to write some code.
+
+### Writing Module Code
+
+Add a `GreeterModuleImpl.ts`:
 
 ```typescript
 module com.example.greeter {
@@ -100,12 +107,12 @@ And compile it:
 
 ```bash
 $ tsc GreeterModuleImpl.ts headers/GreeterModule.ts \
-  headers/Spaghetti.ts --out greeter.js
+  headers/Spaghetti.ts --out Greeter.js
 ```
 
 **Pro tip:** You can install the TypeScript compiler via `node install -g typescript`.
 
-This creates a `greeter.ts` file that should look something like this:
+This creates a `Greeter.js` file that should look something like this:
 
 ```js
 var com;
@@ -161,4 +168,20 @@ var com;
   })(com.example || (com.example = {}));
   var example = com.example;
 })(com || (com = {}));
+```
+
+### Bundling
+
+Now we need to make our module into a reusable module bundle:
+
+```bash
+$ spaghetti bundle --module Greeter.module --language typescript \
+  --source Greeter.js --output bundle
+```
+
+This will create a directory called `bundle`:
+
+```bash
+$ ls -l bundle
+
 ```
