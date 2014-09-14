@@ -1,7 +1,7 @@
-Let's create the mother of all tutorial-applications: a simple greeter!
+Let's create the mother of all tutorial-applications: a simple greeter! This is our goal:
 
 ```bash
-$ node application
+$ node application.js
 Hello Spaghetti!
 ```
 
