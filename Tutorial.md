@@ -88,7 +88,7 @@ module com.example.greeter {
 
 **Pro tip:** You can add Javadoc-style comments to methods, interfaces, or even whole modules that are preserved in the generated code.
 
-We'll talk about `Spaghetti.ts` later on, as now we need to write some code.
+The role of `Spaghetti.ts` is explained on the [[wrapping|Wrapping#the-spaghetti-object]] page.
 
 ### Writing Module Code
 
