@@ -1,6 +1,8 @@
+Let's create the mother of all tutorial-applications: a simple greeter!
+
 ## Preparations
 
-First, build the command-line tool from the root of the Spaghetti repo:
+First, you need to build the command-line tool from the root of the Spaghetti repo:
 
 ```bash
 $ ./gradlew installApp
@@ -20,7 +22,7 @@ $ mkdir greeter-module
 $ cd greeter-module
 ```
 
-Let's create a simple greeter application. Create a `Greeter.module` file in `greeter-module`:
+Create a `Greeter.module` file in `greeter-module`:
 
 ```text
 module com.example.greeter
