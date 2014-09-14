@@ -1,5 +1,10 @@
 Let's create the mother of all tutorial-applications: a simple greeter!
 
+```bash
+$ node application
+Hello Spaghetti!
+```
+
 ## Preparations
 
 First, you need to build the command-line tool from the root of the Spaghetti repo:
