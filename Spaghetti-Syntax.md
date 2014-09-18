@@ -6,13 +6,13 @@ Spaghetti modules define their interfaces using the Spaghetti Interface Definiti
 
 #### Primitive Types
 
-The following primitive types are available in the Spaghetti IDL:
+The following primitive types are available in the Spaghetti IDL, with mappings to JavaScript types:
 
-* `bool`
-* `int`
-* `float`
-* `string`
-* `any`
+* `bool` -- boolean type, maps to `boolean`
+* `int` -- integer type, maps to `number`
+* `float` -- floating point type, maps to `number`
+* `string` -- string type, maps to `String`
+* `any` -- maps to any type
 
 #### Void Type
 
@@ -36,7 +36,9 @@ For multi-dimensional arrays repeat the `[]` array qualifier the required number
 float[][] multiply(float[][] data, float factor)
 ```
 
-#### Type Chains
+You can use array qualifiers in [type chains](#type-chain) and [type arguments](#type-parameter) as well.
+
+#### Type Chain
 
 Callbacks can be defined similar to Haxe's notation for declaring function types. The last element in the chain is the return type of the declared function, while the previous elements define the types of its parameters.
 
@@ -52,7 +54,7 @@ Callbacks can be defined similar to Haxe's notation for declaring function types
 void doSomethingAsync(string->void result)
 ```
 
-#### Type parameters
+#### Type parameter
 
 [Interfaces](#interface), [structs](#struct) and [methods](#method) can take type parameters. These work similar to generics in Haxe and TypeScript. There is no support for constraints on the values of type parameters (see #107).
 
@@ -64,7 +66,7 @@ void doSomethingAsync(string->void result)
 
 ### Metadata
 
-#### Annotations
+#### Annotation
 
 Some language elements in Spaghetti can take annotations. The usable annotations are listed at the definition of each element.
 
@@ -87,7 +89,7 @@ Some language elements can be documented in a Javadoc-like syntax.
 {definition}
 ```
 
-### Comments
+### Comment
 
 C-style line and block comments are accepted. Block comments cannot be nested.
 
