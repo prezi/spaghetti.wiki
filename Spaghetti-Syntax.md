@@ -74,19 +74,6 @@ Some language elements in Spaghetti can take annotations. The usable annotations
 @{name}
 ```
 
-#### Comments
-
-C-style line and block comments are accepted. Block comments cannot be nested.
-
-**Example:**
-
-```text
-// Line comment
-/*
-   block comment
-*/
-```
-
 #### Documentation
 
 Some language elements can be documented in a Javadoc-like syntax.
@@ -98,6 +85,19 @@ Some language elements can be documented in a Javadoc-like syntax.
  * {documentation}
  */
 {definition}
+```
+
+### Comments
+
+C-style line and block comments are accepted. Block comments cannot be nested.
+
+**Example:**
+
+```text
+// Line comment
+/*
+   block comment
+*/
 ```
 
 ## Module Elements
