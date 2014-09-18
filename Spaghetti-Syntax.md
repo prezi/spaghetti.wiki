@@ -115,7 +115,7 @@ After the module name and alias follow import and extern declarations, and the d
 ```text
 module {module_name} [as {module_alias}]
 
-{imports, externs, module types and methods}
+{imports, externs, complex types and methods}
 ```
 
 **Example:**
@@ -168,7 +168,7 @@ extern interface {fully_qualified_name}[<{type_parameters}>]
 extern interface CanvasRenderingContext2D
 ```
 
-### Module Types
+### Complex Types
 
 Types are named entities. Their fully qualified names are the concatenation of their module's name and their own name.
 
