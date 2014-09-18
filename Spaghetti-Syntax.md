@@ -62,6 +62,8 @@ void doSomethingAsync(string->void result)
 <{type_parameter}[, {type_parameter}]*>
 ```
 
+### Metadata
+
 #### Annotations
 
 Some language elements in Spaghetti can take annotations. The usable annotations are listed at the definition of each element.
