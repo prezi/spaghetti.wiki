@@ -168,7 +168,7 @@ extern interface {fully_qualified_name}[<{type_parameters}>]
 extern interface CanvasRenderingContext2D
 ```
 
-### Types
+### Module Types
 
 Types are named entities. Their fully qualified names are the concatenation of their module's name and their own name.
 
