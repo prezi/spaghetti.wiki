@@ -18,6 +18,24 @@ The following primitive types are available in the Spaghetti IDL:
 
 The `void` type is available to signal no return value in method definitions and type chains.
 
+#### Array
+
+You can declare an array of any Spaghetti type where types are accepted.
+
+**Syntax:**
+
+```text
+{type}[]
+```
+
+For multi-dimensional arrays repeat the `[]` array qualifier the required number of times.
+
+**Example:**
+
+```text
+float[][] multiply(float[][] data, float factor)
+```
+
 #### Type Chains
 
 Callbacks can be defined similar to Haxe's notation for declaring function types. The last element in the chain is the return type of the declared function, while the previous elements define the types of its parameters.
