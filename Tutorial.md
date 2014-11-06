@@ -7,11 +7,11 @@ Hello Spaghetti!
 
 ## Preparations
 
-First, you need to build the command-line tool from the root of the Spaghetti repo:
+First, you need to install the command-line tool via [Homebrew](http://brew.sh):
 
 ```bash
-$ ./gradlew installApp
-$ export PATH=`pwd`/spaghetti/build/install/spaghetti/bin:$PATH
+$ brew tap prezi/oss
+$ brew install spaghetti
 $ spaghetti version
 Spaghetti version 2.0
 ```
