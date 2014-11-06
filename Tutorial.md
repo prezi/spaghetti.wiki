@@ -310,7 +310,7 @@ com.example.runner.__RunnerModuleInit.delayedInitFinished = com.example.runner._
 As usual, we bundle this module, too:
 
 ```bash
-$ spaghetti bundle --definition Runner.module --language haxe \      
+$ spaghetti bundle --definition Runner.module --language haxe \
   --source Runner.js --output bundle
 ```
 
