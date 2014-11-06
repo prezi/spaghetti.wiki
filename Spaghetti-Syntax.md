@@ -206,6 +206,15 @@ struct {name}[<{type_parameters}>] {
 }
 ```
 
+**Example:**
+
+```text
+struct TodoItem<T> {
+    T item
+    bool finished
+}
+```
+
 #### Enum
 
 Enums contain named values.
