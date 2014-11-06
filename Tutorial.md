@@ -1,17 +1,11 @@
 ## Our goal
 
 
-Let's create the mother of all tutorial-applications: a simple greeter!
-This is what we aim to achieve by the end of this tutorial:
+Let's create the mother of all tutorial-applications: a simple "Hello, World!" 
 
-```bash
-$ node application.js
-Hello Spaghetti!
-```
+## Installing Spaghetti
 
-## Preparations
-
-First, you need to install the command-line tool via [Homebrew](http://brew.sh) so that you can easily run spaghetti from the command-line:
+Install the command-line tool via [Homebrew](http://brew.sh) so that you can easily run spaghetti from the command-line:
 
 ```bash
 $ brew tap prezi/oss
@@ -20,15 +14,15 @@ $ spaghetti version
 Spaghetti version 2.0
 ```
 
-Then create a new directory somewhere, and start cracking.
+Then create a new directory somewhere (we will call our created directory "spaghetti"), and start cracking.
 
 ## Your first module
 
 We'll need a directory for each module, so let's create one for the first one:
 
 ```bash
-$ mkdir greeter-module
-$ cd greeter-module
+spaghetti$ mkdir greeter-module
+spaghetti$ cd greeter-module
 ```
 
 Create a `Greeter.module` file in `greeter-module`:
@@ -51,7 +45,7 @@ Greeter createGreeter()
 Now let's generate some TypeScript headers:
 
 ```bash
-$ spaghetti generate headers --definition Greeter.module \
+greeter-module$ spaghetti generate headers --definition Greeter.module \
   --language typescript --output headers
 ```
 
@@ -112,15 +106,14 @@ module com.example.greeter {
     }
 }
 ```
+We will need the TypeScript compiler for the next step, so install it with `npm install -g typescript` if you don't already have it. 
 
-And compile it:
+Then, compile `GreeterModuleImpl.ts`:
 
 ```bash
-$ tsc GreeterModuleImpl.ts headers/GreeterModule.ts \
+greeter-module$ tsc GreeterModuleImpl.ts headers/GreeterModule.ts \
   headers/Spaghetti.ts --out Greeter.js
 ```
-
-**Pro tip:** You can install the TypeScript compiler via `npm install -g typescript`.
 
 This creates a `Greeter.js` file that should look something like this:
 
@@ -185,7 +178,7 @@ var com;
 Now we need to make our module into a reusable module bundle:
 
 ```bash
-$ spaghetti bundle --definition Greeter.module --language typescript \
+greeter-module$ spaghetti bundle --definition Greeter.module --language typescript \
   --source Greeter.js --output bundle
 ```
 
@@ -214,9 +207,9 @@ module(function(Spaghetti) {
 Now we have bundled our module, so we can create another one:
 
 ```bash
-$ cd ..
-$ mkdir runner-module
-$ cd runner-module
+greeter-module$ cd ..
+spaghetti$ mkdir runner-module
+spaghetti$ cd runner-module
 ```
 
 Let's create an executable module in `Runner.module`. It's as simple as:
@@ -230,7 +223,7 @@ void main()
 From this module we want to use `greeter-module`, so we need to supply its bundle on the command-line:
 
 ```bash
-$ spaghetti generate headers --definition Runner.module \
+runner-module$ spaghetti generate headers --definition Runner.module \
   --language haxe --dependency-path ../greeter-module/bundle --output headers
 ```
 
@@ -251,7 +244,7 @@ headers
 
 This looks a little more complicated, because the Haxe generator uses a directory structure that matches the package structure of the source files. Haxe itself also needs a little bit more convincing to compile into Spaghetti-compatible JavaScript code, hence the `__RunnerModuleInit.hx`. But as you will see, this will compile to small enough JavaScript in the end.
 
-But first, we need to write our second module! You need to create a file in the `src/com/example/runner` directory called `RunnerModule.hx`:
+But first, we need to write our second module! You need to create the directories `src/com/example/runner` and create `RunnerModule.hx` in this directory:
 
 ```haxe
 package com.example.runner;
@@ -265,17 +258,15 @@ class RunnerModule {
 	}
 }
 ```
-
-Compile it via:
+Now we need Haxe. You can install Haxe with `brew install haxe` (it may ask you install XQuartz as well -- please do so).
+Compile it with:
 
 ```bash
-$ haxe -cp headers -cp src -js Runner.js \
+runner-module$ haxe -cp headers -cp src -js Runner.js \
   --macro "include('com.example.runner')"
 ```
 
-**Pro tip:** You can install Haxe via `brew install haxe`.
-
-Here's how the resulting JavaScript in `Runner.js` should look like:
+The resulting `Runner.js` file should look like:
 
 ```js
 (function () { "use strict";
@@ -310,17 +301,17 @@ com.example.runner.__RunnerModuleInit.delayedInitFinished = com.example.runner._
 As usual, we bundle this module, too:
 
 ```bash
-$ spaghetti bundle --definition Runner.module --language haxe \
+runner-module$ spaghetti bundle --definition Runner.module --language haxe \
   --source Runner.js --output bundle -d ../greeter-module/bundle/
 ```
 
 ### Packaging the Application
 
-Now let's create a runnable application:
+Now, let's create a runnable application:
 
 ```bash
-$ cd ..
-$ spaghetti package --wrapper node \
+runner-module$ cd ..
+spaghetti$ spaghetti package --wrapper node \
   --dependency-path greeter-module/bundle:runner-module/bundle \
   --execute --main com.example.runner --output app
 ```
@@ -340,7 +331,7 @@ app
 To run the application, simply execute:
 
 ```bash
-$ node app/application.js
+spaghetti$ node app/application.js
 Hello Spaghetti!
 ```
 
