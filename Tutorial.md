@@ -1,4 +1,8 @@
-Let's create the mother of all tutorial-applications: a simple greeter! This is our goal:
+## Our goal
+
+
+Let's create the mother of all tutorial-applications: a simple greeter!
+This is what we aim to achieve by the end of this tutorial:
 
 ```bash
 $ node application.js
