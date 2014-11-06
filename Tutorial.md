@@ -7,7 +7,7 @@ Hello Spaghetti!
 
 ## Preparations
 
-First, you need to install the command-line tool via [Homebrew](http://brew.sh):
+First, you need to install the command-line tool via [Homebrew](http://brew.sh) so that you can easily run spaghetti from the command-line:
 
 ```bash
 $ brew tap prezi/oss
