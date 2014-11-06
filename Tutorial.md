@@ -311,7 +311,7 @@ As usual, we bundle this module, too:
 
 ```bash
 $ spaghetti bundle --definition Runner.module --language haxe \
-  --source Runner.js --output bundle
+  --source Runner.js --output bundle -d ../greeter-module/bundle/
 ```
 
 ### Packaging the Application
