@@ -54,7 +54,6 @@ $ spaghetti generate headers --definition Greeter.module \
 You should see the following files in the `headers` directory created:
 
 ```bash
-$ tree headers
 headers
 |-- GreeterModule.ts
 `-- Spaghetti.ts
@@ -189,7 +188,6 @@ $ spaghetti bundle --module Greeter.module --language typescript \
 This will create a directory called `bundle`:
 
 ```bash
-$ tree bundle
 bundle
 |-- META-INF
 |   `-- MANIFEST.MF
@@ -235,7 +233,6 @@ $ spaghetti generate headers --definition Runner.module \
 Again, we get some sources in the `headers` directory:
 
 ```bash
-$ tree headers
 headers
 |-- Spaghetti.hx
 `-- com
@@ -327,7 +324,6 @@ $ spaghetti package --wrapper node \
 This will create an application in `app`:
 
 ```bash
-$ tree app
 app
 |-- application.js
 `-- node_modules
