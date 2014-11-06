@@ -185,7 +185,7 @@ var com;
 Now we need to make our module into a reusable module bundle:
 
 ```bash
-$ spaghetti bundle --module Greeter.module --language typescript \
+$ spaghetti bundle --definition Greeter.module --language typescript \
   --source Greeter.js --output bundle
 ```
 
