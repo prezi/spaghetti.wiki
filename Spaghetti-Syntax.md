@@ -209,7 +209,7 @@ struct {name}[<{type_parameters}>] [extends {super_struct}[<{type_parameters}>]]
 **Example:**
 
 ```text
-struct TodoItem<T> {
+struct TodoItem<T> extends NamedItem {
     T item
     bool finished
 }
