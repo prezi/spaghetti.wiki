@@ -8,4 +8,5 @@ Advanced topics
 
 * [[FAQ]]
 * [[Wrapping]] -- detailed explanation of the multiple layers of wrapping a Spaghetti module receives at the JavaScript level.
+* [[Spaghetti enums in JavaScript]] -- why Spaghetti uses integers instead of native enums.
 * [Javadoc](http://prezi.github.io/spaghetti/javadoc/) -- Java API reference.
