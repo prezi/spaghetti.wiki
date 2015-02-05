@@ -2,6 +2,7 @@ Enums are awesome features of many languages. However, each language has its own
 
 * Haxe stores them as arrays with name and index: `MyEnum.Alma = ["Alma", 0];`
 * TypeScript has a strange way: `MyEnum[MyEnum["Alma"] = 0] = "Alma";`
+* Kotlin uses objects in place of integers: `{ Alma: new _.MyEnum() }`
 * etc.
 
 Converting between these enum representations when an object passes the barrier between, say, a Haxe and a TypeScript module would be pretty complicated. It would also impact the performance of the code.
