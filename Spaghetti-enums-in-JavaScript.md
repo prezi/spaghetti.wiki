@@ -1,7 +1,7 @@
 Enums are awesome features of many languages. However, each language has its own idea about how to represent enums in JavaScript:
 
 * Haxe stores them as arrays with name and index: `MyEnum.Alma = ["Alma", 0];`
-* TypeScript stores them as strange arrays: `MyEnum[MyEnum["Alma"] = 0] = "Alma";`
+* TypeScript stores them in a strange way: `MyEnum[MyEnum["Alma"] = 0] = "Alma";`
 * etc.
 
 Converting between these enum representations when an object passes the barrier between, say, a Haxe and a TypeScript module would be pretty complicated. It would also impact the performance of the code.
