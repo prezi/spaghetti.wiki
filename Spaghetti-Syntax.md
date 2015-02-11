@@ -56,7 +56,7 @@ void doSomethingAsync(string->void result)
 
 #### Type parameter
 
-[Interfaces](#interface), [structs](#struct) and [methods](#method) can take type parameters. These work similar to generics in Haxe and TypeScript. There is no support for constraints on the values of type parameters (see #107).
+[Interfaces](#interface), [structs](#struct) and [methods](#method) can take type parameters. These work similar to generics in Haxe and TypeScript. There is no support for constraints on the values of type parameters (see [#107](/prezi/spaghetti/issues/107)).
 
 **Syntax:**
 
