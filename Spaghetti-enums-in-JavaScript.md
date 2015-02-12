@@ -10,5 +10,5 @@ Converting between these enum representations when an object passes the barrier 
 Instead, Spaghetti uses simple integers in place of enum values, and tries to do its best to retain as much type-safety and convenience as it is possible with the given language.
 
 * In Haxe, Spaghetti generates an abstract type that almost completely emulates a native enum type,
-* In TypeScript we generate a class with static fields, and some static convenience functions to work with the values of the enum,
+* In TypeScript we can actually use the real enums, as the values are passed around as simple numbers,
 * In Kotlin we generate the same, but within a class object.
