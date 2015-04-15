@@ -196,7 +196,7 @@ interface Carbonara extends Pasta, Delicious {
 
 #### Struct
 
-Structs can hold properties and methods alike. They can extend maximum one other struct. When extending a generic struct, a list of type arguments must be specified that matches the number of type parameters of the extended struct.
+Structs can hold properties and methods alike. They can extend maximum one other struct. When extending a generic struct, a list of type arguments must be specified that matches the number of type parameters of the extended struct. Structs are immutable by default and can be made mutable using the `@mutable` annotation.
 
 **Syntax:**
 
