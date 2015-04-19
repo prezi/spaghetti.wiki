@@ -1,8 +1,8 @@
-When you look at a Spaghetti module's JavaScript code, especially when it's already packaged into an application, it can look rather convoluted. This page explains the purpose of the multiple layers of wrapping around the compiled JavaScript code, and how they work. Check the [workflow page](Workflow) on how the steps follow each other.
+When you look at a Spaghetti module's generated JavaScript code, especially when it's already packaged into an application, it can look rather convoluted. This page explains the purpose and functioning of the multiple layers of wrapping around the compiled JavaScript code. Check the [workflow page](Workflow) on how the steps follow each other.
 
 ## The "Raw" JavaScript
 
-When your Haxe or TypeScript code is compiled, the resulting JavaScript code resembles a part of a function, but without the actual function:
+When your Haxe or TypeScript code is compiled, the resulting JavaScript code is to be understood as the function body of a function returning the module implementation:
 
 ```js
 // lots of JavaScript stuff
@@ -11,11 +11,11 @@ var module = ...;
 return module;
 ```
 
-When you are writing code in Haxe or TypeScript, this is already taken care of by Spaghetti. But when you are writing a vanilla JS module, your final code should look like this, i.e. it must have a `return` statement at the end.
+When you are writing code in Haxe or TypeScript, this is already taken care of by Spaghetti. But when you are writing a vanilla JS module, your final code should look like this, i.e. it must have a `return` statement yielding the module implementation.
 
 ## Bundling
 
-The module bundle's purpose is to put everything required to use your module in a single ZIP file. The JavaScript code inside the bundle is wrapped in a function call that looks like this:
+The module bundle's purpose is to put everything required to use your module in a single ZIP file. The JavaScript code defining the raw module is now wrapped in a function call such that we get this:
 
 ```js
 module(function(Spaghetti) {
@@ -34,7 +34,7 @@ Packaging is the operation that makes an executable JavaScript application out o
 
 The `Spaghetti` parameter of the anonymous function passed to the bundled JavaScript is the way for the module code to interact with the outside world. It contains metadata about the module (name, version), the Spaghetti version used to build it, references to dependent modules, and some utility functions to access resources.
 
-You can access the metadata and the resource-handling functions via a `Spaghetti` class (in the root namespace) both in Haxe ([Spaghetti.hx](../../blob/master/spaghetti-haxe-support/src/main/resources/Spaghetti.hx)) and TypeScript ([Spaghetti.ts](../../blob/master/spaghetti-typescript-support/src/main/resources/Spaghetti.ts)). You should not need to access dependent module information from this object, as Spaghetti will generate proxy classes in your chose language to access other modules.
+You can access the metadata and the resource-handling functions via a `Spaghetti` class (in the root namespace) both in Haxe ([Spaghetti.hx](../../blob/master/spaghetti-haxe-support/src/main/resources/Spaghetti.hx)) and TypeScript ([Spaghetti.ts](../../blob/master/spaghetti-typescript-support/src/main/resources/Spaghetti.ts)). You should not need to access dependent module information from this object directly, as Spaghetti will generate proxy classes in your chosen language to access other modules.
 
 ```js
 {
