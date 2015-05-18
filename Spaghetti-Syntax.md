@@ -217,14 +217,25 @@ struct TodoItem<T> extends NamedItem {
 
 #### Enum
 
-Enums contain named values.
+An enum is a finite set of named constant values. This means that each value must be unique per enum.
+
+Enum entry values can be either determined implicitly from the order in which the names appear, or explicitly by assignment of integer values. A mix of both styles within an enum is not allowed.
 
 **Syntax:**
 
+Either
+
 ```text
 enum {enum_name} {
-    {enum_value}
-    [{enum_value}]*
+    [{entry_name}]*
+}
+```
+
+or
+
+```text
+enum {enum_name} {
+    [{entry_name} = {integer}]*
 }
 ```
 
@@ -235,6 +246,12 @@ enum Utensils {
     KNIFE
     FORK
     SPOON
+}
+
+enum Fruit {
+    APPLE = 1
+    ORANGE = 3
+    BANANA = 5
 }
 ```
 
