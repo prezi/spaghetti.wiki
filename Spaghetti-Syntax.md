@@ -33,25 +33,27 @@ For multi-dimensional arrays repeat the `[]` array qualifier the required number
 **Example:**
 
 ```text
-float[][] multiply(float[][] data, float factor)
+multiply(data: float[][], factor: float) float[][];
 ```
 
 You can use array qualifiers in [type chains](#type-chain) and [type arguments](#type-parameter) as well.
 
-#### Type Chain
+#### Function Types
 
-Callbacks can be defined similar to Haxe's notation for declaring function types. The last element in the chain is the return type of the declared function, while the previous elements define the types of its parameters.
+Function types map an *n*-tuple of types to a type:
 
 **Syntax:**
 
 ```text
-{type}[->{type}]+
+([{type}]*) -> {type}
 ```
 
 **Example:**
 
 ```text
-void doSomethingAsync(string->void result)
+(string) -> string
+(int, int) -> int
+() -> void
 ```
 
 #### Type parameter
@@ -108,33 +110,33 @@ C-style line and block comments are accepted. Block comments cannot be nested.
 
 *(Documented, annotated)*
 
-Module definitions start with declaring the module name and alias. The module name is a hierarchy of lowercase names separated by periods. The alias is a single title-cased name. If no alias is specified, the default value is calculated by taking the last part of the module name capitalized, and adding a `Module` suffix.
+Module definitions are blocks starting module name and alias. The module name is a hierarchy of lowercase names separated by periods. The alias is a single title-cased name. If no alias is specified, the default value is calculated by taking the last part of the module name capitalized, and adding a `Module` suffix.
 
-After the module name and alias follow import and extern declarations, and the definition of the module's types and [methods](#methods).
+A module block contains a list of import and extern declarations, and the definition of the module's types and [methods](#methods).
 
 **Syntax:**
 
 ```text
-module {module_name} [as {module_alias}]
-
-{imports, externs, complex types and methods}
+module {module_name} [as {module_alias}] {
+    {imports, externs, complex types and methods}
+}
 ```
 
 **Example:**
 
 ```text
-module com.example.test as TestComponent
+module com.example.test as TestComponent {
 
-import org.spaghetti.Pasta
-import org.spaghetti.Sugo
-import org.spaghetti.Cheese
-import org.spaghetti.Dish
+import org.spaghetti.Pasta;
+import org.spaghetti.Sugo;
+import org.spaghetti.Cheese;
+import org.spaghetti.Dish;
 
 interface Chef {
-    Dish cook(Pasta pasta, Sugo sugo, @optional Cheese cheese)
+    cook(pasta: Pasta, sugo: Sugo, @optional cheese: Cheese): Dish;
 }
 
-Chef createChef()
+createChef(): Chef;
 ```
 
 ### Import
@@ -144,14 +146,14 @@ Similar to languages like Java, `import`s can be used to give a short alias to t
 **Syntax:**
 
 ```text
-import {fully_qualified_name} [as {alias}]
+import {fully_qualified_name} [as {alias}];
 ```
 
 **Example:**
 
 ```text
-import org.spaghetti.Pesto
-import org.spaghetti.Anchovies as Fish
+import org.spaghetti.Pesto;
+import org.spaghetti.Anchovies as Fish;
 ```
 
 ### External Interface
@@ -161,13 +163,13 @@ Refers to an interface provided by the JavaScript runtime. External interfaces c
 **Syntax:**
 
 ```text
-extern interface {fully_qualified_name}[<{type_parameters}>]
+extern interface {fully_qualified_name}[<{type_parameters}>];
 ```
 
 **Example:**
 
 ```text
-extern interface CanvasRenderingContext2D
+extern interface CanvasRenderingContext2D;
 ```
 
 ### Complex Types
@@ -190,7 +192,7 @@ interface <name>[<{type_parameters}>] [extends {interface}[<{type_arguments}>] {
 
 ```text
 interface Carbonara extends Pasta, Delicious {
-    StomachState consume()
+    consume(): StomachState;
 }
 ```
 
@@ -210,8 +212,8 @@ struct {name}[<{type_parameters}>] [extends {super_struct}[<{type_parameters}>]]
 
 ```text
 struct TodoItem<T> extends NamedItem {
-    T item
-    bool finished
+    item: T;
+    finished: bool;
 }
 ```
 
@@ -243,27 +245,27 @@ enum {enum_name} {
 
 ```text
 enum Utensils {
-    KNIFE
-    FORK
+    KNIFE,
+    FORK,
     SPOON
 }
 
 enum Fruit {
-    APPLE = 1
-    ORANGE = 3
+    APPLE = 1,
+    ORANGE = 3,
     BANANA = 5
 }
 ```
 
 #### Constant
 
-Constant types contain a list of named primitive values.
+Constant types contain a list of named primitive values with optional type annotations.
 
 **Syntax:**
 
 ```text
 const {name} {
-    [{type}] {constant_name} = {value}
+    {constant_name} [: {type}] = {value};
 }
 ```
 
@@ -271,8 +273,8 @@ const {name} {
 
 ```text
 const ExampleConstants {
-    int id = 1
-    name = "constant"
+    id: int = 1;
+    name = "constant";
 }
 ```
 
@@ -285,14 +287,14 @@ Method overloading is not possible (see #113).
 **Syntax:**
 
 ```text
-[{type_parameters}] {return_type} {method_name}({parameter_type} {parameter_name}[, {parameter_type} {parameter_name}]*)
+{method_name}[{type_parameters}]({parameter_name}: {parameter_type}[, {parameter_name}: {parameter_type}]*): {return_type};
 ```
 
 **Example:**
 
 ```text
-void sayHello(string user)
-<T> string concatAsString(T elem1, T elem2)
+sayHello(user: string): void;
+concatAsString<T>(elem1: T, elem2: T): string;
 ```
 
 ## Formal definition
